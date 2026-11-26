@@ -1,0 +1,9 @@
+Fix GPU permission
+
+mkdir -p /etc/systemd/system/php8.5-fpm.service.d
+
+cat > /etc/systemd/system/php8.5-fpm.service.d/nvidia.conf <<'EOF'
+[Service]
+PrivateDevices=no
+DevicePolicy=auto
+EOF
